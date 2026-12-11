@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEAVEN | Crear</title>
+    <link rel="stylesheet" href="Heaven.CSS">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <a href="Heaven.html" class="logo">
+            <img src="imagenes_heaven/logo_color.jpeg" alt="logo_color">
+        </a>
+
+        <nav class="menu">
+            <a href="Heaven.html">Inicio</a>
+            <a href="nosotros.html">Sobre nosotros</a>
+            <a href="galeria.html">Galería</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="contactos.html">Contactos</a>
+            <a href="ayuda.html">Ayuda</a>
+        </nav>
+    </header>
+
+    <main class="crear">
+
+        <h1>¡ES MOMENTO DE CREAR!</h1>
+
+        <p>
+            En HEAVEN creemos que cada idea puede convertirse
+            en una obra de arte. Elige tu actividad y comienza
+            a expresar tu creatividad.
+        </p>
+
+        <section class="actividades">
+            <h2>Elige tu inspiración</h2>
+
+            <div class="opciones-crear">
+                <div class="actividad">
+                    <h3>Dibujo</h3>
+                    <p>Convierte tus ideas en ilustraciones.</p>
+                </div>
+
+                <div class="actividad">
+                    <h3>Pintura</h3>
+                    <p>Expresa tus emociones mediante colores.</p>
+                </div>
+
+                <div class="actividad">
+                    <h3>Arte digital</h3>
+                    <p>Explora nuevas formas de crear.</p>
+                </div>
+
+                <div class="actividad">
+                    <h3>Fotografía</h3>
+                    <p>Captura momentos desde tu perspectiva.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="formulario-crear">
+            <h2>Cuéntanos sobre tu proyecto</h2>
+
+            <form action="#" method="post">
+
+                <label for="nombre">Nombre de tu proyecto:</label>
+                <input type="text" id="nombre" name="nombre"
+                       placeholder="Escribe el nombre" required>
+
+                <label for="tecnica">Técnica artística:</label>
+                <select id="tecnica" name="tecnica" required>
+                    <option value="">Selecciona una opción</option>
+                    <option>Dibujo</option>
+                    <option>Pintura</option>
+                    <option>Acuarela</option>
+                    <option>Arte digital</option>
+                    <option>Fotografía</option>
+                </select>
+
+                <label for="descripcion">Describe tu idea:</label>
+                <textarea id="descripcion" name="descripcion"
+                          placeholder="Escribe tu idea aquí..."
+                          required></textarea>
+
+                <button type="submit">Enviar proyecto</button>
+
+            </form>
+        </section>
+
+        <a href="Heaven.html" class="volver">Volver al inicio</a>
+
+    </main>
+
+</body>
+</html>
+
+        </div>
+
+    </section>
+
+
+    
+<!-- BUSCADOR DE HEAVEN -->
+<section class="buscador">
+
+    <h2>¿Qué estás buscando?</h2>
+
+    <p>Encuentra productos, materiales y obras de arte.</p>
+
+    <div class="barra-busqueda">
+
+        <input
+            type="text"
+            id="buscar"
+            placeholder="Ejemplo: pinceles, acuarelas, paisaje..."
+        >
+
+        <button type="button" onclick="buscarContenido()">
+            Buscar
+        </button>
+
+    </div>
+
+    <p id="mensaje"></p>
+
+</section>
+
+<script>
+
+function buscarContenido() {
+
+    let texto = document.getElementById("buscar")
+        .value.toLowerCase().trim();
+
+    let mensaje = document.getElementById("mensaje");
+
+    // Comprobar que el usuario escriba algo
+    if (texto === "") {
+        mensaje.textContent = "Por favor, escribe algo para buscar.";
+        return;
+    }
+
+    // Lista de productos
+    let productos = [
+        "pinceles",
+        "pinturas",
+        "lapices",
+        "lienzo",
+        "acuarelas",
+        "marcadores",
+        "arcilla",
+        "tableta grafica",
+        "camara",
+        "cuaderno"
+    ];
+
+    // Lista de obras y categorías artísticas
+    let artes = [
+        "paisaje",
+        "retrato",
+        "dibujo",
+        "pintura",
+        "arte digital",
+        "fotografia",
+        "escultura",
+        "acuarela",
+        "ilustracion",
+        "abstracto"
+    ];
+
+    // Identificar qué está buscando el visitante
+    let esProducto = productos.some(producto =>
+        texto.includes(producto)
+    );
+
+    let esArte = artes.some(arte =>
+        texto.includes(arte)
+    );
+
+    // Enviar a la página correspondiente
+    if (esProducto && !esArte) {
+
+        window.location.href =
+            "productos.php?buscar=" + encodeURIComponent(texto);
+
+    } 
+    
+    else if (esArte && !esProducto) {
+
+        window.location.href =
+            "galeria.html?buscar=" + encodeURIComponent(texto);
+
+    } 
+    
+    else {
+
+        mensaje.textContent =
+            "No encontramos resultados. Intenta con otro nombre.";
+
+    }
+
+}
+
+// Buscar al presionar Enter
+document.getElementById("buscar").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        buscarContenido();
+    }
+
+});
+
+</script>
+
+        <p id="mensaje"></p>
+
+    </section>
+
+
+    <!-- SECCIÓN DE BIENVENIDA -->
+    <section class="bienvenida">
+
+        <h2>Descubre tu creatividad</h2>
+
+        <p>
+            En HEAVEN encontrarás un espacio dedicado al arte,
+            donde podrás conocer diferentes técnicas, descubrir
+            materiales y explorar obras llenas de imaginación.
+        </p>
+
+        <a href="servicios.html" class="boton">
+            CONOCE NUESTROS SERVICIOS
+        </a>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <p>
+            © 2026 HEAVEN | Arte, creatividad e inspiración.
+        </p>
+
+    </footer>
+
+
+    <!-- FUNCIONAMIENTO DEL BUSCADOR -->
+    <script>
+
+    function buscarContenido() {
+
+        let texto = document.getElementById("buscar")
+            .value.toLowerCase().trim();
+
+        let mensaje = document.getElementById("mensaje");
+
+        if (texto === "") {
+            mensaje.textContent = "Escribe algo para buscar.";
+            return;
+        }
+
+        // PRODUCTOS DE HEAVEN
+        let productos = [
+            "pinceles",
+            "pinturas acrilicas",
+            "lapices",
+            "lienzo",
+            "acuarelas",
+            "marcadores",
+            "arcilla",
+            "tableta grafica",
+            "camara",
+            "cuaderno"
+        ];
+
+        // OBRAS Y CATEGORÍAS DE ARTE
+        let artes = [
+            "paisaje",
+            "retrato",
+            "dibujo",
+            "pintura",
+            "arte digital",
+            "fotografia",
+            "escultura",
+            "acuarela",
+            "ilustracion",
+            "abstracto"
+        ];
+
+        let esProducto = productos.some(p =>
+            texto.includes(p)
+        );
+
+        let esArte = artes.some(a =>
+            texto.includes(a)
+        );
+
+        if (esProducto && !esArte) {
+
+            window.location.href =
+                "productos.php?buscar=" + encodeURIComponent(texto);
+
+        } 
+        else if (esArte && !esProducto) {
+
+            window.location.href =
+                "galeria.html?buscar=" + encodeURIComponent(texto);
+
+        } 
+        else {
+
+            mensaje.textContent =
+                "No encontramos resultados. Intenta con otro nombre.";
+
+        }
+
+    }
+
+    // Permite buscar presionando ENTER
+    document.getElementById("buscar").addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            buscarContenido();
+        }
+
+    });
+
+    </script>
+
+</body>
+</html>

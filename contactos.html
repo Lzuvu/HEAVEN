@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos | HEAVEN</title>
+    <link rel="stylesheet" href="Heaven.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <a href="Heaven.html" class="logo">
+            <img src="imagenes_heaven/logo_color.jpeg" alt="logo_color">
+        </a>
+
+        <!-- MENU DE NAVEGACION -->
+        <nav class="menu">
+            <ul>
+                <li><a href="Heaven.html">Inicio</a></li>
+                <li><a href="nosotros.html">Sobre nosotros</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO DE CONTACTOS -->
+    <main class="contactos">
+
+        <h1>Contáctanos</h1>
+
+        <p class="texto-contactos">
+            ¿Tienes alguna pregunta o te interesa conocer
+            más sobre HEAVEN? Nos encantará saber de ti.
+            Puedes comunicarte con nosotros mediante
+            el siguiente formulario.
+        </p>
+
+        <!-- FORMULARIO -->
+        <form class="formulario-contacto">
+
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre"
+                   placeholder="Escribe tu nombre" required>
+
+            <label for="correo">Correo electrónico:</label>
+            <input type="email" id="correo" name="correo"
+                   placeholder="Escribe tu correo" required>
+
+            <label for="asunto">Asunto:</label>
+            <input type="text" id="asunto" name="asunto"
+                   placeholder="¿Sobre qué deseas escribir?" required>
+
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje"
+                      placeholder="Escribe tu mensaje"
+                      rows="5" required></textarea>
+
+            <button type="submit">Enviar mensaje</button>
+
+        </form>
+
+        <div class="informacion-contacto">
+            <h2>Información de contacto</h2>
+            <p>Correo: contacto@heaven.com</p>
+            <p>Proyecto artístico: HEAVEN</p>
+        </div>
+
+    </main>
+
+</body>
+</html>

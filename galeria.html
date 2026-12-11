@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galería | HEAVEN</title>
+
+    <link rel="stylesheet" href="Heaven.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <a href="Heaven.html" class="logo">
+            <img src="imagenes_heaven/logo_color.jpeg" alt="logo_color">
+        </a>
+
+        <!-- MENU DE NAVEGACION -->
+        <nav class="menu">
+            <ul>
+                <li><a href="Heaven.html">Inicio</a></li>
+                <li><a href="nosotros.html">Sobre nosotros</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="galeria">
+
+        <h1>Nuestra galería artística</h1>
+
+        <p class="texto-galeria">
+            Descubre diferentes expresiones artísticas.
+            Cada obra representa una forma única de expresar
+            ideas, emociones y creatividad.
+        </p>
+
+
+        <!-- TARJETAS DE ARTE -->
+        <div class="contenedor-galeria">
+
+            <div class="obra" data-categoria="pintura">
+                <img src="imagenes_heaven/Pintura1_HV.jpg" alt="Obra de pintura">
+                <h2>Pintura</h2>
+                <p>Arte expresado mediante colores y pinceles.</p>
+            </div>
+
+            <div class="obra" data-categoria="dibujo">
+                <img src="imagenes_heaven/Dibujo1_HV.jpg" alt="Obra de dibujo">
+                <h2>Dibujo</h2>
+                <p>Creaciones realizadas con trazos y formas.</p>
+            </div>
+
+            <div class="obra" data-categoria="arte digital">
+                <img src="imagenes_heaven/AD1_HV.jpg" alt="Obra de arte digital">
+                <h2>Arte digital</h2>
+                <p>Creatividad artística mediante herramientas digitales.</p>
+            </div>
+
+            <div class="obra" data-categoria="escultura">
+                <img src="imagenes_heaven/Escultura1_HV.jpg" alt="Obra de escultura">
+                <h2>Escultura</h2>
+                <p>Arte creado mediante formas y volúmenes.</p>
+            </div>
+
+            <div class="obra" data-categoria="fotografia">
+                <img src="imagenes_heaven/Fotografia1_HV.jpg" alt="Fotografía artística">
+                <h2>Fotografía</h2>
+                <p>Momentos capturados desde una perspectiva artística.</p>
+            </div>
+
+            <div class="obra" data-categoria="acuarela">
+                <img src="imagenes_heaven/Acuarela1_HV.jpg" alt="Pintura de acuarela">
+                <h2>Acuarela</h2>
+                <p>Obras realizadas con transparencias y colores.</p>
+            </div>
+
+        </div>
+
+
+        <!-- MENSAJE DE BUSQUEDA -->
+        <p id="mensaje"></p>
+
+        <a href="Heaven.html" class="boton">
+            REGRESAR AL INICIO
+        </a>
+
+    </main>
+
+
+    <!-- FUNCIONAMIENTO DEL BUSCADOR -->
+    <script>
+
+    // Obtener la palabra enviada desde la página principal
+    let parametros = new URLSearchParams(
+        window.location.search
+    );
+
+    let busqueda = parametros.get("buscar");
+
+    if (busqueda) {
+
+        busqueda = busqueda.toLowerCase().trim();
+
+        let obras = document.querySelectorAll(".obra");
+
+        let encontrados = 0;
+
+        obras.forEach(obra => {
+
+            let categoria = obra.dataset.categoria.toLowerCase();
+
+            let titulo = obra.querySelector("h2").textContent.toLowerCase();
+
+            let descripcion = obra.querySelector("p").textContent.toLowerCase();
+
+            if (
+                categoria.includes(busqueda) ||
+                titulo.includes(busqueda) ||
+                descripcion.includes(busqueda)
+            ) {
+
+                obra.style.display = "block";
+                encontrados++;
+
+            } else {
+
+                obra.style.display = "none";
+
+            }
+
+        });
+
+        if (encontrados === 0) {
+
+            document.getElementById("mensaje").textContent =
+                "No encontramos obras relacionadas con: " + busqueda;
+
+        } else {
+
+            document.getElementById("mensaje").textContent =
+                "Resultados encontrados: " + encontrados;
+
+        }
+
+    }
+
+    </script>
+
+</body>
+</html>
